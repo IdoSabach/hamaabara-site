@@ -1,26 +1,214 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --void: #020202;
+  --pure: #f4f4f2;
+  --gold: #d4af37;
+  --gold-bright: #f5e6a8;
+  --gold-dim: rgba(212, 175, 55, 0.35);
+  --glass-fill: rgba(0, 0, 0, 0.4);
+  --glass-border: rgba(212, 175, 55, 0.55);
+  --ease-out-luxe: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-void: var(--void);
+  --color-pure: var(--pure);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --font-sans: var(--font-heebo), system-ui, sans-serif;
+  --font-display: var(--font-display-serif), var(--font-heebo), ui-serif, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--void);
+  color: var(--pure);
+  font-family: var(--font-heebo), system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+body[data-luxury-cursor="on"] {
+  cursor: none;
+}
+
+@media (pointer: coarse) {
+  body[data-luxury-cursor="on"] {
+    cursor: auto;
+  }
+}
+
+/* זכוכית כהה — Ultra (תפריטים, כרטיסים) */
+.glass-ultra {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 0.5px solid rgba(212, 175, 55, 0.55);
+  box-shadow: 0 0 0 0.5px rgba(212, 175, 55, 0.12) inset,
+    0 0 48px rgba(212, 175, 55, 0.12), 0 32px 100px rgba(0, 0, 0, 0.55);
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 0.5px solid rgba(212, 175, 55, 0.5);
+  box-shadow: 0 0 36px rgba(212, 175, 55, 0.1), 0 24px 80px rgba(0, 0, 0, 0.5);
+}
+
+.text-gold-metallic {
+  background: linear-gradient(
+    118deg,
+    #b8941f 0%,
+    #f8ecc4 38%,
+    #d4af37 52%,
+    #7a6218 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/** זהב מתכתי עמוק — כותרות הירו */
+.text-gold-luxury {
+  background: linear-gradient(
+    118deg,
+    #4a3810 0%,
+    #8a6b22 14%,
+    #e8d4a8 32%,
+    #fff9e6 40%,
+    #d4af37 52%,
+    #a68428 68%,
+    #5c4512 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 28px rgba(212, 175, 55, 0.22))
+    drop-shadow(0 3px 14px rgba(0, 0, 0, 0.75));
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+@keyframes firefly-wander {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.48;
+  }
+  33% {
+    transform: translate3d(2.8vw, -4vh, 0) scale(1.07);
+    opacity: 0.95;
+  }
+  66% {
+    transform: translate3d(-2.2vw, 3vh, 0) scale(0.97);
+    opacity: 0.58;
+  }
+}
+
+.firefly-wander {
+  animation: firefly-wander linear infinite;
+  animation-duration: var(--ff-base, 52s);
+}
+
+.fireflies-journey .firefly-wander {
+  animation-duration: calc(var(--ff-base, 52s) * (1 - var(--journey-pull, 0) * 0.3));
+}
+
+@keyframes firefly-drift-inner {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate3d(12px, -18px, 0) rotate(1.2deg);
+  }
+  40% {
+    transform: translate3d(-16px, 8px, 0) rotate(-0.8deg);
+  }
+  60% {
+    transform: translate3d(10px, 14px, 0) rotate(0.6deg);
+  }
+  80% {
+    transform: translate3d(-8px, -12px, 0) rotate(-0.4deg);
+  }
+}
+
+.firefly-drift-inner {
+  animation: firefly-drift-inner var(--drift-dur, 78s) ease-in-out infinite;
+}
+
+@keyframes luxury-backdrop-breathe {
+  0%,
+  100% {
+    opacity: 0.26;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.luxury-backdrop-breathe {
+  background: radial-gradient(
+    ellipse 95% 55% at 50% 0%,
+    rgba(55, 38, 22, 0.09) 0%,
+    transparent 58%
+  );
+  animation: luxury-backdrop-breathe 32s ease-in-out infinite;
+}
+
+/* זכוכית מעושנת — טשטוש חזק */
+.glass-smoked {
+  background: rgba(2, 2, 4, 0.82);
+  backdrop-filter: blur(52px) saturate(185%);
+  -webkit-backdrop-filter: blur(52px) saturate(185%);
+  border: 0.5px solid rgba(212, 175, 55, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    0 48px 140px rgba(0, 0, 0, 0.72);
+}
+
+/* כפתורי תפריט — זכוכית מעושנת, פינות מינימליות */
+.glass-menu-cta {
+  background: rgba(3, 2, 4, 0.88);
+  backdrop-filter: blur(56px) saturate(190%);
+  -webkit-backdrop-filter: blur(56px) saturate(190%);
+  border: 0.5px solid rgba(212, 175, 55, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 0 0 0.5px rgba(212, 175, 55, 0.1) inset, 0 36px 100px rgba(0, 0, 0, 0.78);
+}
+
+/** צל עמוק לתמונות קולנוע */
+.luxury-photo-depth {
+  box-shadow: 0 52px 140px -28px rgba(0, 0, 0, 0.92),
+    0 22px 56px -12px rgba(0, 0, 0, 0.65),
+    0 0 0 0.5px rgba(212, 175, 55, 0.12);
+}
+
+/** רעש סרט עדין (שכבה מעל התוכן, mix-blend) */
+.luxury-film-noise {
+  opacity: 0.038;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/** וינייט — אינטימיות בר לילה */
+.luxury-vignette {
+  background: radial-gradient(
+    ellipse 72% 62% at 50% 44%,
+    transparent 0%,
+    transparent 38%,
+    rgba(0, 0, 0, 0.38) 72%,
+    rgba(0, 0, 0, 0.72) 100%
+  );
 }
