@@ -168,6 +168,25 @@ body[data-luxury-cursor="on"] {
   animation: luxury-backdrop-breathe 32s ease-in-out infinite;
 }
 
+@keyframes journey-smoke-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2.5%, -3.5%, 0) scale(1.04);
+  }
+}
+
+.journey-smoke-drift {
+  animation: journey-smoke-drift 28s ease-in-out infinite;
+}
+
+.journey-smoke-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
 /* זכוכית מעושנת — טשטוש חזק */
 .glass-smoked {
   background: rgba(2, 2, 4, 0.82);

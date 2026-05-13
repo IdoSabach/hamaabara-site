@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Frank_Ruhl_Libre, Heebo } from "next/font/google";
 import "./globals.css";
-import { BAR_NAME, SITE } from "@/lib/site";
+import { BAR_NAME, HERO_VIDEO, SITE } from "@/lib/site";
 
 const heebo = Heebo({
   variable: "--font-heebo",
@@ -41,6 +41,9 @@ export default function RootLayout({
       dir="rtl"
       className={`${heebo.variable} ${frankRuhl.variable} h-full scroll-smooth`}
     >
+      <head>
+        <link rel="preload" href={HERO_VIDEO.src} as="video" type="video/mp4" />
+      </head>
       <body className="min-h-svh bg-void font-sans antialiased">{children}</body>
     </html>
   );

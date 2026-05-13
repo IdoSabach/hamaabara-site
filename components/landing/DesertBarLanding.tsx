@@ -7,12 +7,15 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { BrandLogo } from "./BrandLogo";
 import { ExperienceMenus } from "./ExperienceMenus";
 import { Fireflies } from "./Fireflies";
 import { FoodGallerySection } from "./FoodGallerySection";
 import { HeroScrollHint } from "./HeroScrollHint";
+import { HeroVideoPreload } from "./HeroVideoPreload";
+import { HeroVideoSection } from "./HeroVideoSection";
+import { JourneySmokeOverlay } from "./JourneySmokeOverlay";
 import { LuxuryCursor } from "./LuxuryCursor";
 import { LuxuryFilmLayer } from "./LuxuryFilmLayer";
 import { LuxuryGradientBackdrop } from "./LuxuryGradientBackdrop";
@@ -41,15 +44,30 @@ export function DesertBarLanding() {
   const blackOpacity = useTransform(p, [0, 0.82], [1, 0]);
   const hintOpacity = useTransform(p, [0, 0.15], [1, 0]);
 
+  useEffect(() => {
+    if (reduced) return;
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
+    window.scrollTo(0, 0);
+    return () => {
+      if ("scrollRestoration" in history) {
+        history.scrollRestoration = "auto";
+      }
+    };
+  }, [reduced]);
+
   if (reduced) {
     return (
       <div className="relative min-h-svh bg-void text-pure">
+        <HeroVideoPreload />
         <LuxuryGradientBackdrop />
         <LuxuryFilmLayer />
         <div className="flex min-h-svh flex-col items-center justify-center px-4 py-16">
           <BrandLogo compact />
         </div>
-        <main className="relative z-40">
+        <main id="main-content" className="relative z-40">
+          <HeroVideoSection />
           <StatementSection />
           <SwiperHeroSection />
           <ExperienceMenus />
@@ -62,6 +80,7 @@ export function DesertBarLanding() {
 
   return (
     <div className="relative min-h-svh bg-void text-pure">
+      <HeroVideoPreload />
       <LuxuryGradientBackdrop />
       <LuxuryFilmLayer />
       <Fireflies journeyProgress={p} />
@@ -87,13 +106,17 @@ export function DesertBarLanding() {
         <HeroScrollHint embedded />
       </motion.div>
 
+      <JourneySmokeOverlay progress={p} />
+
       <div
         ref={introSpacerRef}
         className="relative h-[168vh] w-full shrink-0"
         aria-hidden
       />
 
-      <main className="relative z-40 pt-8 md:pt-12">
+      <HeroVideoSection />
+
+      <main id="main-content" className="relative z-40 pt-8 md:pt-12">
         <StatementSection />
         <SwiperHeroSection />
         <ExperienceMenus />

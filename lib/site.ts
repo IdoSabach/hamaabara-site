@@ -3,7 +3,6 @@ export const BAR_NAME = "המעברה";
 
 export const SITE = {
   tagline: "נווה מדבר של אלכוהול ואוכל טוב בלב המכתש",
-  openFrom: "18:00",
   instagramUrl: "https://www.instagram.com/mahabara_yeruham?igsh=M3ZxbjdtNTFjc3J6",
   /** קואורדינטות לדוגמה בירוחם — עדכנו לכתובת המדויקת */
   wazeUrl:
@@ -12,6 +11,17 @@ export const SITE = {
   reservationUrl: "https://wa.me/972509652030",
 } as const;
 
+export type OpeningHoursRow = {
+  label: string;
+  line: string;
+};
+
+export const OPENING_HOURS: readonly OpeningHoursRow[] = [
+  { label: "א׳–ה׳", line: "17:30–אחרון הלקוחות" },
+  { label: "ו׳", line: "12:30–30 דק׳ לפני שבת" },
+  { label: "מוצ״ש", line: "30 דק׳ אחרי שבת–אחרון הלקוחות" },
+] as const;
+
 /** לוגו PNG שקוף — `public/brand/logo.png` */
 export const BRAND_LOGO_PATH = "/brand/logo.png" as const;
 
@@ -19,6 +29,14 @@ export const BRAND_LOGO_PATH = "/brand/logo.png" as const;
 export const SWIPER_HERO_IMAGE = {
   src: `/brand/swiper/${encodeURIComponent("WhatsApp Image 2026-05-12 at 18.09.43 (1).jpeg")}`,
   alt: "המעברה",
+} as const;
+
+/** סרטון מסך מלא אחרי מסע הלוגו — `public/brand/vid/` */
+export const HERO_VIDEO = {
+  src: `/brand/vid/${encodeURIComponent("WhatsApp Video 2026-05-13 at 14.27.27.mp4")}`,
+  label: "סרטון המעברה",
+  /** תצוגה מיידית בזמן טעינת הסרטון */
+  poster: `/brand/swiper/${encodeURIComponent("WhatsApp Image 2026-05-12 at 18.09.43 (1).jpeg")}`,
 } as const;
 
 export type DrinkMenuItem = { name: string; price: string };

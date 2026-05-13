@@ -3,7 +3,7 @@
 import { motion, useInView } from "framer-motion";
 import Link from "next/link";
 import { useRef } from "react";
-import { SITE } from "@/lib/site";
+import { OPENING_HOURS, SITE } from "@/lib/site";
 
 const easeLuxe = [0.16, 1, 0.3, 1] as const;
 
@@ -41,17 +41,30 @@ export function SiteFooter() {
             : { opacity: 0, y: 28, filter: "blur(8px)" }
         }
         transition={{ duration: 1.2, ease: easeLuxe }}
-        className="mx-auto max-w-3xl text-center"
+        className="mx-auto max-w-xl"
       >
-        <p className="font-display text-xs font-medium tracking-[0.35em] text-gold/70">
-          שעות
-        </p>
-        <p className="mt-4 font-sans text-xl font-light text-pure sm:text-2xl">
-          פתוחים מהשעה {SITE.openFrom}{" "}
-          <span className="text-pure/55">עד אחרון הלקוחות</span>
+        <p className="font-display text-center text-xs font-medium tracking-[0.35em] text-gold/70">
+          שעות פתיחה
         </p>
 
-        <div className="mt-12 flex flex-col items-stretch gap-4 sm:flex-row sm:justify-center sm:gap-6">
+        <ul className="mt-7 space-y-3 text-center">
+          {OPENING_HOURS.map((row) => (
+            <li
+              key={row.label}
+              className="font-sans text-base font-light leading-relaxed text-pure/88 sm:text-lg"
+            >
+              <span className="font-display text-sm font-medium tracking-wide text-gold/85">
+                {row.label}
+              </span>
+              <span className="mx-2 text-gold/35" aria-hidden>
+                ·
+              </span>
+              <span className="tabular-nums">{row.line}</span>
+            </li>
+          ))}
+        </ul>
+
+        <motion.div className="mt-12 flex flex-col items-stretch gap-4 sm:flex-row sm:justify-center sm:gap-6">
           <motion.a
             href={SITE.wazeUrl}
             target="_blank"
@@ -81,13 +94,13 @@ export function SiteFooter() {
           >
             הזמנת מקום
           </motion.a>
-        </div>
+        </motion.div>
 
         <Link
           href={SITE.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-14 inline-flex items-center gap-2 text-gold transition-colors hover:text-gold-bright"
+          className="mt-14 flex items-center justify-center gap-2 text-gold transition-colors hover:text-gold-bright"
           aria-label="אינסטגרם"
         >
           <InstagramIcon className="h-6 w-6" />
